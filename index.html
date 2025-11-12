@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>TCM Education — CLAT • CAT • IPMAT • CUET</title>
+  <meta name="description" content="TCM Education — Expert coaching for CLAT, CAT, IPMAT, CUET. Hybrid classes, personalised mentorship and proven results." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #ffffff;
+      --muted: #6b7280;
+      --text: #0b1220;
+      --navy: #0f2b44;       /* primary dark */
+      --accent: #FF9F1C;     /* gold/orange accent */
+      --accent-2: #1F6FE0;   /* support blue */
+      --card: #f8fafc;
+      --glass: rgba(15,43,68,0.06);
+      --radius: 12px;
+      --container: 1180px;
+      --shadow: 0 8px 28px rgba(15,20,32,0.06);
+      font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background:var(--bg);
+      color:var(--text);
+      line-height:1.45;
+      padding:0;
+    }
+    .wrap{max-width:var(--container);margin:0 auto;padding:0 22px;}
+
+    /* Header */
+    header{position:sticky;top:0;background:linear-gradient(180deg,rgba(255,255,255,0.98),rgba(255,255,255,0.95));backdrop-filter: blur(4px);z-index:40;border-bottom:1px solid rgba(15,20,32,0.04)}
+    .header-inner{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:700}
+    .brand .logo{width:44px;height:44px;border-radius:8px;background:linear-gradient(90deg,var(--accent-2),var(--navy));display:flex;align-items:center;justify-content:center;color:white;font-weight:800}
+    nav{display:flex;gap:22px;align-items:center}
+    nav a{color:var(--navy);text-decoration:none;font-weight:600;font-size:15px}
+    .btn-primary{background:var(--accent);color:white;padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:700;box-shadow:0 8px 22px rgba(255,159,28,0.12)}
+    .btn-ghost{background:transparent;border:1px solid rgba(15,20,32,0.06);padding:9px 14px;border-radius:10px;color:var(--navy);font-weight:700;text-decoration:none}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 520px;gap:36px;align-items:center;padding:44px 0}
+    .kicker{color:var(--accent);font-weight:700;font-size:13px;letter-spacing:0.6px}
+    h1{font-size:44px;line-height:1.02;margin:10px 0 12px;font-weight:800;color:var(--navy)}
+    .hero p{color:var(--muted);max-width:56ch;margin:0 0 18px}
+    .hero .cta-row{display:flex;gap:12px;align-items:center}
+    .hero-visual{border-radius:18px;overflow:hidden;box-shadow:var(--shadow);background:linear-gradient(180deg,#fff,#f5f8fb)}
+    .hero-visual img{display:block;width:100%;height:100%;object-fit:cover}
+
+    /* Testimonial card overlapping hero */
+    .testi-card{position:relative;margin-top:18px;background:white;border-radius:14px;padding:14px;box-shadow:0 12px 30px rgba(10,20,40,0.08);display:flex;gap:12px;align-items:center}
+    .avatar{width:64px;height:64px;border-radius:50%;overflow:hidden;border:3px solid #fff;box-shadow:0 6px 18px rgba(15,20,32,0.06)}
+    .avatar img{width:100%;height:100%;object-fit:cover}
+
+    /* Quick strip for countdown / results */
+    .strip{display:flex;gap:18px;align-items:center;margin:24px 0;padding:12px;border-radius:12px;background:linear-gradient(90deg,var(--card),#fff);border:1px solid rgba(15,20,32,0.03)}
+    .strip .pill{background:var(--navy);color:#fff;padding:8px 12px;border-radius:8px;font-weight:700}
+
+    /* Courses cards */
+    .section-title{font-size:28px;margin:30px 0 16px;font-weight:700;color:var(--navy)}
+    .courses-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .course-card{background:white;border-radius:12px;padding:18px;border:1px solid rgba(15,20,32,0.04);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px}
+    .course-icon{width:56px;height:56px;border-radius:8px;background:linear-gradient(90deg,var(--accent-2),#80bfff);display:flex;align-items:center;justify-content:center;color:white;font-weight:800}
+    .course-card h4{margin:0;font-size:18px;color:var(--navy)}
+    .course-card p{margin:0;color:var(--muted);font-size:14px}
+    .course-card .learn{margin-top:auto;text-align:left}
+
+    /* Social proof */
+    .proof-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:10px}
+    .proof-logo{height:36px;padding:6px;background:#fff;border-radius:8px;border:1px solid rgba(15,20,32,0.04);display:inline-flex;align-items:center;justify-content:center}
+
+    /* Two-column content (about + faculty) */
+    .two-col{display:grid;grid-template-columns:2fr 1fr;gap:20px;align-items:start;margin-top:26px}
+    .card{background:white;border-radius:12px;padding:18px;border:1px solid rgba(15,20,32,0.04);box-shadow:var(--shadow)}
+    .faculty-grid{display:flex;gap:10px;flex-wrap:wrap}
+    .faculty{width:120px;text-align:center}
+    .faculty img{width:100%;height:120px;object-fit:cover;border-radius:8px}
+    .faculty b{display:block;margin-top:8px;color:var(--navy)}
+
+    /* Offerings mirrored */
+    .offerings{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
+    .offer{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:10px;background:linear-gradient(90deg,#ffffff,#fbfdff);border:1px solid rgba(15,20,32,0.03)}
+    .offer .ico{width:48px;height:48px;border-radius:8px;background:var(--glass);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--navy)}
+
+    /* CTA + Counselling card */
+    .cta-panel{display:grid;grid-template-columns:1fr 360px;gap:20px;align-items:center;margin-top:30px}
+    .lead{font-size:20px;font-weight:700}
+    .form-card{background:linear-gradient(180deg,#fff,#fbfbff);padding:18px;border-radius:12px;border:1px solid rgba(15,20,32,0.04)}
+
+    /* FAQ */
+    .faq {margin-top:28px}
+    .faq dt{font-weight:700;margin-top:12px}
+    .faq dd{color:var(--muted);margin:6px 0 0 0}
+
+    /* Footer */
+    footer{margin-top:40px;background:var(--navy);color:#fff;padding:30px 0;border-top-left-radius:8px;border-top-right-radius:8px}
+    .footer-inner{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;flex-wrap:wrap}
+    .footer a{color:rgba(255,255,255,0.9);text-decoration:none}
+
+    /* responsive */
+    @media(max-width:1100px){
+      .hero{grid-template-columns:1fr 420px;}
+      .courses-grid{grid-template-columns:repeat(2,1fr)}
+      .two-col{grid-template-columns:1fr}
+      .cta-panel{grid-template-columns:1fr}
+    }
+    @media(max-width:700px){
+      .hero{grid-template-columns:1fr;gap:18px}
+      h1{font-size:32px}
+      .courses-grid{grid-template-columns:1fr}
+      nav{display:none}
+      header .header-inner{padding:12px;}
+      .brand .logo{width:40px;height:40px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap header-inner">
+      <div class="brand" aria-label="TCM Education">
+        <div class="logo">T</div>
+        <div>
+          <div style="font-weight:800;color:var(--navy)">TCM</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:-4px">Education</div>
+        </div>
+      </div>
+      <nav aria-label="Main navigation">
+        <a href="#courses">Courses</a>
+        <a href="#results">Results</a>
+        <a href="#faculty">Faculty</a>
+        <a href="#about">About</a>
+        <a class="btn-primary" href="#book">Free Demo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap" role="main">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div>
+        <div class="kicker">Trusted coaching • 10+ years of outcomes</div>
+        <h1 id="hero-heading">Unlock your potential — Conquer CLAT, CAT, IPMAT & CUET</h1>
+        <p>TCM Education combines expert faculty, structured curriculum and a proven mock-test system to help students reach top law & management colleges.</p>
+
+        <div class="cta-row">
+          <a class="btn-primary" href="#book">Enroll Now</a>
+          <a class="btn-ghost" href="#courses">Explore Courses</a>
+        </div>
+
+        <div style="margin-top:18px">
+          <div class="testi-card" role="article" aria-label="Student testimonial">
+            <div class="avatar"><img src="https://via.placeholder.com/100x100.png?text=A" alt="Ananya - CLAT Topper"></div>
+            <div>
+              <div style="font-weight:700">“I secured AIR 2 in CLAT — TCM’s mentorship and mocks made the difference.”</div>
+              <div style="font-size:13px;color:var(--muted);margin-top:6px">— Ananya M., CLAT 2024</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="hero-visual" aria-hidden="false">
+        <!-- swap with real hero image/collage -->
+        <img src="https://via.placeholder.com/900x520.png?text=TCM+Classroom+Hero" alt="TCM Classroom - students and teacher">
+      </aside>
+    </section>
+
+    <!-- STRIP: Countdown / Results -->
+    <div class="strip" role="region" aria-label="results strip">
+      <div class="pill">CAT 2025 Countdown</div>
+      <div style="font-weight:700;color:var(--navy)">23d : 12h : 09m : 44s</div>
+      <div style="margin-left:auto;display:flex;gap:10px;align-items:center">
+        <div style="font-size:13px;color:var(--muted)">Recent Result:</div>
+        <div style="font-weight:700">Ananya M. — AIR 2 (CLAT)</div>
+      </div>
+    </div>
+
+    <!-- COURSES -->
+    <h2 class="section-title" id="courses">Explore Our Courses</h2>
+
+    <div class="courses-grid" aria-label="Course offerings">
+      <article class="course-card" aria-labelledby="course-clat">
+        <div style="display:flex;gap:12px;align-items:center">
+          <div class="course-icon">CL</div>
+          <div>
+            <h4 id="course-clat">CLAT 2025 — Foundation → Advance</h4>
+            <p>Comprehensive program: live classes, weekly mocks, personalised doubt sessions.</p>
+          </div>
+        </div>
+        <div class="learn">
+          <div style="display:flex;gap:10px;align-items:center;margin-top:12px">
+            <a class="btn-primary" href="#enroll">View Course</a>
+            <a class="btn-ghost" href="#syllabus">Download Brochure</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="course-card" aria-labelledby="course-cat">
+        <div style="display:flex;gap:12px;align-items:center">
+          <div class="course-icon">CA</div>
+          <div>
+            <h4 id="course-cat">CAT 2025 — Strategy & Mocks</h4>
+            <p>Quant, VARC, DI: targeted coaching with test analytics and improvement plans.</p>
+          </div>
+        </div>
+        <div class="learn">
+          <div style="display:flex;gap:10px;align-items:center;margin-top:12px">
+            <a class="btn-primary" href="#enroll">View Course</a>
+            <a class="btn-ghost" href="#syllabus">Download Brochure</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="course-card" aria-labelledby="course-ipmat">
+        <div style="display:flex;gap:12px;align-items:center">
+          <div class="course-icon">IP</div>
+          <div>
+            <h4 id="course-ipmat">IPMAT / CUET — Early Prep</h4>
+            <p>Foundation-level coaching for early aspirants: concept videos and weekly tests.</p>
+          </div>
+        </div>
+        <div class="learn">
+          <div style="display:flex;gap:10px;align-items:center;margin-top:12px">
+            <a class="btn-primary" href="#enroll">View Course</a>
+            <a class="btn-ghost" href="#syllabus">Download Brochure</a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- Social proof logos -->
+    <div style="margin-top:20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <div style="font-weight:700;color:var(--muted)">Trusted by</div>
+      <div class="proof-logo"><img src="https://via.placeholder.com/90x28?text=IIT" alt="Client logo"></div>
+      <div class="proof-logo"><img src="https://via.placeholder.com/90x28?text=IIM" alt="Client logo"></div>
+      <div class="proof-logo"><img src="https://via.placeholder.com/90x28?text=NLU" alt="Client logo"></div>
+      <div class="proof-logo"><img src="https://via.placeholder.com/90x28?text=Top+Rank" alt="Client logo"></div>
+    </div>
+
+    <!-- Two-column: About + Faculty -->
+    <div class="two-col" id="about">
+      <div class="card">
+        <h3 style="margin-top:0">Why TCM is India’s Fastest Growing Coaching Institute</h3>
+        <p style="color:var(--muted)">We combine deeply experienced faculty, data-driven test analytics, and personalised study plans so each student improves continuously. Our hybrid model ensures you get the classroom energy plus online flexibility.</p>
+
+        <div style="display:flex;gap:12px;margin-top:14px">
+          <div style="flex:1">
+            <ul style="padding-left:18px;margin:0;color:var(--muted)">
+              <li style="margin:8px 0">Proven Track Record — toppers across CLAT & CAT</li>
+              <li style="margin:8px 0">Structured Curriculum & Weekly Mocks</li>
+              <li style="margin:8px 0">Small batch sizes & personalised mentorship</li>
+            </ul>
+          </div>
+          <div style="flex:1">
+            <ul style="padding-left:18px;margin:0;color:var(--muted)">
+              <li style="margin:8px 0">Live Doubt Solving & Mentorship</li>
+              <li style="margin:8px 0">Career counselling & application support</li>
+              <li style="margin:8px 0">Offline centers: Prayagraj • Varanasi</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <aside class="card">
+        <h4 style="margin:0 0 8px">Meet Our Star Faculty</h4>
+        <div class="faculty-grid" aria-label="Faculty">
+          <div class="faculty">
+            <img src="https://via.placeholder.com/160x120.png?text=Prof+A" alt="Prof A">
+            <b>Prof. Rehal Sharma</b>
+            <small style="color:var(--muted)">Logical Reasoning</small>
+          </div>
+          <div class="faculty">
+            <img src="https://via.placeholder.com/160x120.png?text=Prof+B" alt="Prof B">
+            <b>Preell Agarwal</b>
+            <small style="color:var(--muted)">Quantitative</small>
+          </div>
+          <div class="faculty">
+            <img src="https://via.placeholder.com/160x120.png?text=Prof+C" alt="Prof C">
+            <b>Riya Mehta</b>
+            <small style="color:var(--muted)">Verbal</small>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Offerings Live / Online -->
+    <h3 class="section-title" style="margin-top:28px">Choose a Course that fits you</h3>
+    <div class="offerings">
+      <div class="offer">
+        <div class="ico">L</div>
+        <div>
+          <strong>Live Classroom</strong>
+          <div style="color:var(--muted);font-size:14px;margin-top:6px">Structured timetable, real-time interaction, in-person tests & mentorship.</div>
+        </div>
+      </div>
+      <div class="offer">
+        <div class="ico">O</div>
+        <div>
+          <strong>Online / Hybrid</strong>
+          <div style="color:var(--muted);font-size:14px;margin-top:6px">Live-streamed classes + recorded sessions for flexible learning.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA & Counselling -->
+    <div class="cta-panel" aria-labelledby="counsel-heading">
+      <div>
+        <div id="counsel-heading" class="lead">Ready to start your journey?</div>
+        <p style="color:var(--muted);margin-top:8px">Join thousands of students who chose TCM. Free first counselling session + demo class.</p>
+        <div style="margin-top:12px;display:flex;gap:12px">
+          <a class="btn-primary" href="#book">Get Free Counselling</a>
+          <a class="btn-ghost" href="#demo">Book Free Demo</a>
+        </div>
+      </div>
+
+      <aside class="form-card" aria-label="Counselling form">
+        <form onsubmit="alert('Demo request sent (demo mode)');return false;">
+          <div style="display:flex;gap:8px;margin-bottom:8px">
+            <input required aria-label="Your name" placeholder="Your name" style="flex:1;padding:10px;border-radius:8px;border:1px solid rgba(15,20,32,0.06)">
+            <input required aria-label="Phone" placeholder="Phone" style="width:140px;padding:10px;border-radius:8px;border:1px solid rgba(15,20,32,0.06)">
+          </div>
+          <div style="display:flex;gap:8px;margin-bottom:8px">
+            <input required aria-label="Email" placeholder="Email" style="flex:1;padding:10px;border-radius:8px;border:1px solid rgba(15,20,32,0.06)">
+            <select aria-label="Interested course" style="width:160px;padding:10px;border-radius:8px;border:1px solid rgba(15,20,32,0.06)">
+              <option>CLAT</option>
+              <option>CAT</option>
+              <option>IPMAT</option>
+              <option>CUET</option>
+            </select>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <button class="btn-primary" type="submit" style="flex:1">Request Free Counseling</button>
+            <a class="btn-ghost" href="#brochure">Download Brochure</a>
+          </div>
+        </form>
+      </aside>
+    </div>
+
+    <!-- FAQ -->
+    <section class="faq" aria-labelledby="faq-heading">
+      <h3 id="faq-heading" class="section-title">Frequently Asked Questions</h3>
+      <dl>
+        <dt>How long is the CLAT program?</dt>
+        <dd>Typically 9–12 months for full program; foundation options for early batches are available.</dd>
+
+        <dt>Are weekend batches available?</dt>
+        <dd>Yes — we have weekend and evening batches to suit working students.</dd>
+
+        <dt>Do you provide mock tests?</dt>
+        <dd>Weekly mocks + full-length sectional tests with analytics and personalised improvement plans.</dd>
+      </dl>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="wrap footer-inner">
+      <div style="max-width:560px">
+        <div style="display:flex;gap:12px;align-items:center;margin-bottom:12px">
+          <div class="logo" style="background:linear-gradient(90deg,var(--accent-2),var(--navy));width:44px;height:44px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:800">T</div>
+          <div>
+            <div style="font-weight:800">TCM Education</div>
+            <div style="color:rgba(255,255,255,0.8);font-size:13px;margin-top:6px">CLAT • CAT • IPMAT • CUET — Hybrid classroom & online coaching</div>
+          </div>
+        </div>
+        <div style="color:rgba(255,255,255,0.9);font-size:14px">© <span id="yr"></span> TCM Education — All rights reserved</div>
+      </div>
+
+      <div style="display:flex;gap:40px;flex-wrap:wrap">
+        <div>
+          <div style="font-weight:700;margin-bottom:8px">Quick links</div>
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <a href="#courses">Courses</a>
+            <a href="#results">Results</a>
+            <a href="#faculty">Faculty</a>
+            <a href="#about">About</a>
+          </div>
+        </div>
+
+        <div>
+          <div style="font-weight:700;margin-bottom:8px">Contact</div>
+          <div style="color:rgba(255,255,255,0.9)">hello@tcmeducation.in<br/>+91 98765 43210</div>
+        </div>
+
+        <div>
+          <div style="font-weight:700;margin-bottom:8px">Follow</div>
+          <div style="display:flex;gap:8px">
+            <a href="#" aria-label="Facebook">FB</a>
+            <a href="#" aria-label="Instagram">IG</a>
+            <a href="#" aria-label="YouTube">YT</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Populate year
+    document.getElementById('yr').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
